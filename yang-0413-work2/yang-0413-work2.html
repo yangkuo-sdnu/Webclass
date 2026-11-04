@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>青音乐器社团 | 2026 春季招新</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",-apple-system,sans-serif;
+  color:#20232b;background:#f6f1e7;line-height:1.9;
+}
+a{color:#8a5a1d;text-decoration:none}
+img{display:block;max-width:100%}
+
+/* ===== 左上角背景音乐按钮 ===== */
+.bgm-box{position:fixed;top:18px;left:18px;z-index:999}
+.bgm-btn{
+  display:flex;align-items:center;gap:8px;cursor:pointer;
+  padding:10px 18px;border:1px solid rgba(255,255,255,.45);border-radius:999px;
+  background:rgba(20,17,14,.55);backdrop-filter:blur(8px);
+  color:#fff;font-size:14px;font-family:inherit;letter-spacing:.5px;
+  transition:.25s;box-shadow:0 6px 18px rgba(0,0,0,.25);
+}
+.bgm-btn:hover{background:rgba(20,17,14,.8);transform:translateY(-1px)}
+.bgm-btn.playing{border-color:#f0b357;color:#ffe6b8}
+.bgm-icon{font-size:16px;display:inline-block}
+.bgm-btn.playing .bgm-icon{animation:spin 2.4s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 首屏 ===== */
+.hero{
+  position:relative;min-height:78vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;color:#fff;overflow:hidden;
+  background:
+    radial-gradient(900px 520px at 22% 18%, rgba(240,179,87,.30), transparent 62%),
+    radial-gradient(760px 460px at 82% 12%, rgba(160,120,80,.24), transparent 60%),
+    linear-gradient(165deg,#3a2b1a 0%,#211a13 46%,#120f0c 100%);
+}
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:repeating-linear-gradient(115deg,rgba(255,230,184,.5) 0 1px,transparent 1px 26px);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 120%, rgba(0,0,0,.7), transparent 58%);
+}
+.hero-inner{position:relative;z-index:2;padding:120px 24px 80px;max-width:900px}
+.hero-kicker{
+  font-size:14px;letter-spacing:6px;color:#f0b357;margin-bottom:22px;
+  text-transform:uppercase;
+}
+.hero h1{
+  font-size:clamp(38px,7vw,74px);font-weight:800;letter-spacing:10px;
+  margin-bottom:18px;text-shadow:0 6px 30px rgba(0,0,0,.5);
+}
+.hero-slogan{font-size:clamp(16px,2.2vw,22px);letter-spacing:8px;color:#ffe6b8;margin-bottom:26px}
+.hero-desc{font-size:15px;color:#e8e1d6;max-width:660px;margin:0 auto 34px;line-height:2}
+.hero-cta{
+  display:inline-block;padding:13px 40px;border-radius:999px;
+  background:linear-gradient(135deg,#e8a94a,#c8801f);color:#231a10;
+  font-weight:700;letter-spacing:2px;box-shadow:0 10px 26px rgba(200,128,31,.4);transition:.25s;
+}
+.hero-cta:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(200,128,31,.55)}
+
+/* ===== 导航 ===== */
+.navbar{
+  position:sticky;top:0;z-index:900;
+  background:rgba(24,20,16,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(240,179,87,.28);
+}
+.nav-inner{
+  max-width:1120px;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;
+}
+.nav-inner a{
+  color:#efe6d8;padding:16px 26px;font-size:15px;letter-spacing:2px;
+  border-bottom:2px solid transparent;transition:.2s;
+}
+.nav-inner a:hover{color:#f0b357;background:rgba(240,179,87,.1);border-bottom-color:#f0b357}
+
+/* ===== 区块 ===== */
+.sec{max-width:1000px;margin:0 auto;padding:78px 26px 60px}
+.sec+.sec{border-top:1px dashed rgba(138,90,29,.28)}
+.sec-head{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+.sec-no{
+  font-size:40px;font-weight:800;color:rgba(138,90,29,.25);
+  font-family:Georgia,serif;line-height:1;
+}
+.sec-head h2{
+  font-size:clamp(24px,3.4vw,32px);letter-spacing:6px;color:#2a2118;position:relative;
+}
+.sec-head h2::after{
+  content:"";position:absolute;left:0;bottom:-8px;width:56px;height:3px;
+  background:linear-gradient(90deg,#e8a94a,#c8801f);border-radius:2px;
+}
+.txt{
+  font-size:16.5px;line-height:2.05;color:#3a3a3a;text-align:justify;
+  text-indent:2em;margin-bottom:18px;letter-spacing:.2px;
+}
+.sec-body:first-letter{}
+.note{font-size:14px;color:#8a7c68;text-align:center;margin:10px 0 0}
+
+/* ===== 返回顶部按钮 ===== */
+.to-top-wrap{display:flex;justify-content:flex-end;margin-top:26px}
+.to-top{
+  display:inline-flex;align-items:center;gap:6px;padding:9px 22px;border-radius:999px;
+  background:#2a2118;color:#ffe6b8;font-size:14px;letter-spacing:1px;
+  border:1px solid #c8801f;transition:.25s;
+}
+.to-top:hover{background:#c8801f;color:#221a12;transform:translateY(-2px)}
+
+/* ===== 活动安排表 ===== */
+.sched{
+  width:100%;border-collapse:collapse;margin:30px 0 0;font-size:15px;
+  background:#fffdf8;box-shadow:0 14px 40px rgba(96,66,20,.13);border-radius:10px;overflow:hidden;
+}
+.sched th,.sched td{border:1px solid #e3d4bb;padding:13px 12px;vertical-align:middle}
+.sched-title{
+  background:linear-gradient(135deg,#2f2619,#4a3a22);color:#ffe6b8;
+  font-size:19px;letter-spacing:4px;padding:18px;text-align:center;
+}
+.sched-sub{background:#f7ecd8;color:#6b5330;text-align:center;font-size:14px;letter-spacing:1px}
+.sched-head th{background:#f0dfc1;color:#4a3a22;letter-spacing:2px;font-weight:700;text-align:center}
+.sched tbody tr:nth-child(even) td{background:#fdf8ee}
+.sched tbody tr:hover td{background:#fbf0da;transition:.2s}
+.sched tbody td{text-align:center}
+.sched td.name{color:#8a5a1d;font-weight:700;letter-spacing:.5px}
+.sched td.person{color:#5c4423;letter-spacing:2px}
+.sched .room{background:#f7ecd8;text-align:center;font-weight:700;color:#5c4423;letter-spacing:1px;line-height:1.7}
+
+/* ===== 温馨提示 / 图片 ===== */
+figure{margin:34px 0}
+figure img{
+  border-radius:12px;box-shadow:0 18px 44px rgba(40,28,10,.28);
+  transition:.35s;cursor:pointer;width:100%;
+}
+figure img:hover{transform:scale(1.015);box-shadow:0 22px 54px rgba(40,28,10,.4)}
+figcaption{text-align:center;font-size:14px;color:#7d6a51;margin-top:12px;letter-spacing:1px}
+figcaption .tip{color:#c8801f}
+.more-btn-wrap{display:flex;justify-content:center;margin:6px 0 34px}
+.more-btn{
+  display:inline-flex;align-items:center;gap:10px;padding:14px 40px;border-radius:999px;
+  background:linear-gradient(135deg,#e8a94a,#c8801f);color:#231a10;font-weight:700;
+  font-size:16px;letter-spacing:2px;box-shadow:0 12px 28px rgba(200,128,31,.42);
+  transition:.25s;border:1px solid rgba(255,255,255,.35);
+}
+.more-btn:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(200,128,31,.6);background:linear-gradient(135deg,#f2b95c,#d18a25)}
+.more-btn .arrow{font-size:18px;transition:.25s}
+.more-btn:hover .arrow{transform:translateX(5px)}
+
+/* ===== 视频 ===== */
+.video-box{
+  margin:36px 0 0;padding:22px;border-radius:14px;
+  background:linear-gradient(160deg,#241d15,#3a2c1c);
+  box-shadow:0 18px 46px rgba(30,20,8,.35);
+}
+.video-box h3{color:#ffe6b8;font-size:17px;letter-spacing:3px;margin-bottom:16px;font-weight:600}
+.video-box embed,.video-box .v-player{width:100%;border-radius:10px;display:block;background:#000}
+.embed-wrap{margin-top:16px}
+.embed-wrap summary{
+  cursor:pointer;color:#c9b795;font-size:13.5px;letter-spacing:1px;padding:8px 0;
+  list-style:none;outline:none;user-select:none;
+}
+.embed-wrap summary::-webkit-details-marker{display:none}
+.embed-wrap summary::before{content:"▸ ";color:#f0b357}
+.embed-wrap[open] summary::before{content:"▾ "}
+.embed-wrap embed{margin-top:12px}
+.video-box .dl{margin-top:14px;font-size:13px;color:#c9b795}
+.video-box .dl a{color:#f0b357;border-bottom:1px dotted #f0b357}
+
+/* ===== 报名表 ===== */
+.reg{
+  width:100%;border-collapse:collapse;margin-top:34px;font-size:15px;background:#fffdf8;
+  box-shadow:0 14px 40px rgba(96,66,20,.13);border-radius:10px;overflow:hidden;
+}
+.reg th,.reg td{border:1px solid #e3d4bb;padding:12px 14px;text-align:left;vertical-align:middle}
+.reg .reg-title{
+  background:linear-gradient(135deg,#2f2619,#4a3a22);color:#ffe6b8;
+  font-size:18px;letter-spacing:4px;text-align:center;padding:18px;
+}
+.reg tr th.lab{
+  width:190px;background:#f7ecd8;color:#5c4423;font-weight:700;letter-spacing:1px;white-space:nowrap;
+}
+.reg input[type=text],.reg select,.reg textarea{
+  border:1px solid #d8c6a6;border-radius:6px;padding:9px 12px;font-size:15px;
+  font-family:inherit;background:#fff;color:#333;transition:.2s;
+}
+.reg input[type=text]{width:260px}
+.reg input[type=text]:focus,.reg select:focus,.reg textarea:focus{
+  outline:none;border-color:#c8801f;box-shadow:0 0 0 3px rgba(200,128,31,.18);
+}
+.reg .date input{width:82px;text-align:center}
+.reg .date span{margin:0 6px;color:#8a7c68}
+.reg label{display:inline-flex;align-items:center;gap:6px;margin-right:20px;cursor:pointer}
+.reg input[type=radio],.reg input[type=checkbox]{width:16px;height:16px;accent-color:#c8801f;cursor:pointer}
+.reg select{width:200px}
+.reg textarea{width:100%;min-height:120px;resize:vertical;line-height:1.8}
+.reg .btn-row{text-align:center;padding:20px}
+.reg input[type=submit],.reg input[type=reset]{
+  padding:11px 44px;margin:0 10px;border-radius:999px;border:none;cursor:pointer;
+  font-size:16px;font-family:inherit;letter-spacing:3px;transition:.25s;
+}
+.reg input[type=submit]{background:linear-gradient(135deg,#e8a94a,#c8801f);color:#231a10;font-weight:700}
+.reg input[type=submit]:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(200,128,31,.45)}
+.reg input[type=reset]{background:#efe6d8;color:#6b5330;border:1px solid #d8c6a6}
+.reg input[type=reset]:hover{background:#e3d4bb}
+.msg{
+  margin-top:18px;padding:14px 18px;border-radius:10px;display:none;
+  background:#eaf6e7;border:1px solid #a8d49a;color:#3d6b2c;font-size:15px;text-align:center;
+}
+.msg.show{display:block}
+
+/* ===== 页脚 ===== */
+footer{
+  background:#1b1712;color:#b8a889;text-align:center;padding:46px 20px 34px;font-size:14px;
+  line-height:2;letter-spacing:1px;
+}
+footer .f-title{color:#f0b357;font-size:18px;letter-spacing:6px;margin-bottom:12px}
+footer a{color:#f0b357}
+
+/* ===== 浮动返回顶部 ===== */
+.fab{
+  position:fixed;right:24px;bottom:30px;width:50px;height:50px;border-radius:50%;
+  background:rgba(42,33,24,.9);color:#ffe6b8;display:flex;align-items:center;justify-content:center;
+  font-size:20px;box-shadow:0 10px 26px rgba(0,0,0,.32);border:1px solid #c8801f;
+  z-index:950;transition:.25s;
+}
+.fab:hover{background:#c8801f;color:#221a12;transform:translateY(-3px)}
+
+@media (max-width:720px){
+  .nav-inner a{padding:12px 14px;font-size:13px;letter-spacing:1px}
+  .sec{padding:56px 18px 44px}
+  .reg tr th.lab{width:110px;font-size:13px}
+  .reg input[type=text]{width:100%}
+  .reg .date input{width:64px}
+  .bgm-box{top:12px;left:12px}
+  .bgm-btn{padding:8px 14px;font-size:12px}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- 1. 左上角背景音乐按钮 -->
+<div class="bgm-box">
+  <button type="button" class="bgm-btn" id="bgmBtn" aria-pressed="false">
+    <span class="bgm-icon">🎵</span><span class="bgm-text">点击播放背景音乐</span>
+  </button>
+  <audio id="bgm" src="bgm-wind-guitar.mp3" loop preload="auto"></audio>
+</div>
+
+<header class="hero">
+  <div class="hero-inner">
+    <p class="hero-kicker">2026 春季招新 · QINGYIN MUSIC CLUB</p>
+    <h1>青音乐器社团</h1>
+    <p class="hero-slogan">以乐为桥 · 以音聚友</p>
+    <p class="hero-desc">七年来，我们陪伴 1200 多名零基础的同学，从第一次按响和弦，到站上属于自己的舞台。<br>不用会乐器，不用买设备，带着一点好奇来就好。</p>
+    <a class="hero-cta" href="#signup">立即在线报名</a>
+  </div>
+</header>
+
+<!-- 2. 五个指向本页的锚点链接 -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="#intro">社团简介</a>
+    <a href="#schedule">活动安排</a>
+    <a href="#gallery">风采展示</a>
+    <a href="#stories">社员故事</a>
+    <a href="#signup">在线报名</a>
+  </div>
+</nav>
+
+<!-- 社团简介 -->
+<section class="sec" id="intro">
+  <div class="sec-head"><span class="sec-no">01</span><h2>社团简介</h2></div>
+  <div class="sec-body">
+<p class="txt">青音乐器社团成立于2018年，是由校内一群热爱器乐演奏的学生自发发起、经学校团委正式审批注册的文艺类学生社团。成立至今，社团始终以“以乐为桥，以音聚友”为核心宗旨，致力于为所有喜爱乐器的同学搭建一个无门槛、有温度的交流与成长平台。无论你是拥有十年演奏经验的资深乐手，还是从未触碰过乐器、只对旋律抱有好奇的新手，都能在青音找到属于自己的位置，在这里感受器乐的魅力，结识志同道合的伙伴。</p>
+<p class="txt">不同于很多仅聚焦单一乐器的社团，青音的覆盖范围几乎囊括了大众熟知的各类主流乐器：从古典优雅的钢琴、小提琴、古筝、二胡，到充满现代活力的吉他、架子鼓、电贝斯，再到近年来广受年轻人喜爱的尤克里里、竹笛、手碟、卡林巴琴，社团里都有对应的爱好者和擅长的同学。目前社团在册成员已超过200人，横跨学校12个不同学院，从大一新生到即将毕业的大四学生，不同专业、不同年龄的人因为对乐器的热爱相聚在这里，打破了学科和年级的壁垒，让社团始终充满新鲜的活力。</p>
+<p class="txt">日常活动是青音最核心的生命力所在。社团每周都会固定开展两次常规活动：一次是面向零基础成员的“入门工坊”，由各乐器组的骨干成员轮流担任讲师，从最基础的持琴姿势、识谱方法、节拍训练开始教学，哪怕是完全不懂乐理的同学，跟着几期工坊的内容走下来，也能独立弹奏出简单的流行曲目。另一次是自由交流沙龙，大家可以带着自己的乐器来到社团专属的活动教室，随意组队即兴合奏，也可以向擅长不同乐器的伙伴请教技巧，没有严格的规则约束，只有旋律和笑声在空间里流动。</p>
+<p class="txt">除了固定的常规活动，青音每学期还会策划多场特色品牌活动。每年秋季的“新生音乐体验周”会把十几种不同的乐器摆到学校的主干道上，路过的同学都可以上手尝试，不少原本只是好奇围观的同学，第一次拨动吉他弦、第一次敲响手碟之后，就成了社团的新成员。冬季的“室内轻音乐分享会”会把活动场地布置成温暖的小音乐会现场，成员们依次上台演奏自己准备的曲目，没有专业评委打分，也没有严格的舞台要求，台下的人捧着热奶茶安静聆听，每一次演奏结束都会送上最真诚的掌声。到了春季，社团还会组织“户外音乐派对”，大家带着乐器到学校附近的公园草坪上，围着圈弹唱合奏，把旋律和春风一起揉进青春的记忆里。</p>
+<p class="txt">在自我成长的同时，青音也始终活跃在学校的各类文艺舞台上。每年的新生晚会、毕业晚会、社团文化节，都能看到青音成员的身影：我们曾用古筝和电吉他跨界合奏改编版《沧海一声笑》，用钢琴和架子鼓搭配演绎流行乐串烧，也曾组织几十人的大齐奏为毕业生送上《起风了》。这些演出不仅让成员们获得了展示自我的机会，也让器乐的魅力被更多人看见。除此之外，社团还会定期组织公益活动，带着尤克里里和简单的打击乐器前往周边的社区和小学，给孩子们上趣味音乐课，把音乐的快乐传递给更多人。</p>
+<p class="txt">加入青音的这几年里，很多成员都在这里留下了难忘的成长轨迹：有人从连和弦都按不响的新手，变成了能在晚会上独当一面的主音吉他手；有人原本性格内向不敢当众说话，因为一起排练合奏，慢慢学会了和伙伴沟通配合，变得开朗自信；还有人在这里找到了和自己默契十足的搭档，从社团的活动室一路合奏到了更大的校外舞台。对很多成员来说，青音早已不只是一个学习乐器的社团，它更像一个容纳了热爱与温暖的小集体，是繁忙的学业生活里一个可以暂时卸下压力、只专注于旋律和快乐的避风港。</p>
+<p class="txt">如果你也对某一样乐器抱有好奇，如果你也想拥有一群可以一起弹琴、一起分享音乐的朋友，欢迎你来到青音乐器社团。在这里，不用害怕自己技巧不够好，不用顾虑没有任何基础，只要你带着一份对音乐的热爱，就能和我们一起，把平凡的日子，弹奏成属于自己的动听乐章。</p>
+  </div>
+  <div class="to-top-wrap"><a class="to-top" href="#top">↑ 一键返回顶部</a></div>
+</section>
+
+<!-- 活动安排 -->
+<section class="sec" id="schedule">
+  <div class="sec-head"><span class="sec-no">02</span><h2>活动安排</h2></div>
+  <div class="sec-body">
+<p class="txt">青音乐器社团是校内以器乐交流为核心的文艺类学生社团，区别于普通社团“重招新、轻运营”的模式，我们把全年的社团生活拆解成清晰、丰富且分层的完整活动体系，让不同基础、不同喜好的成员，都能在一整年的参与里找到适配自己的节奏，从零基础入门到登台演出，一步步完成属于自己的音乐成长。</p>
+<p class="txt">我们把一整个学年的活动规划成四个递进的阶段，每个阶段都有明确的主题和对应的内容，既保证日常活动的稳定感，也不断给成员带来新鲜的体验。</p>
+<p class="txt">第一阶段是秋季开学季的“入门适应月”，这是专门为刚加入社团的新生和零基础成员设计的缓冲阶段。开学前三周，我们不会直接安排高强度的技巧训练，而是把核心活动放在“乐器开放体验日”上：每周二和周四的下午，社团活动室会把所有品类的乐器全部陈列出来，每个乐器旁都安排1名有一年以上演奏经验的“体验向导”，从最基础的持琴姿势、拨弦力度开始，带着大家逐个尝试。你可以一下午从吉他摸到古筝，从手碟敲到架子鼓，不用有任何心理负担，也不用怕自己学不会，向导只会帮你找到你手感最顺、最感兴趣的那一样乐器，而不是强迫你立刻开始枯燥练习。</p>
+<p class="txt">这个阶段我们还会组织两场“音乐茶话会”，大家围坐在一起分享自己和音乐的故事：有人是小时候学琴半途而废，想在大学捡起来；有人从来没碰过乐器，只是喜欢听某首歌想自己弹出来；还有人只是想找个地方打发课余时间，认识些同好。没有门槛，没有评判，所有新人都能在轻松的氛围里快速熟悉彼此，消除刚加入新集体的陌生感。</p>
+<p class="txt">第二阶段是深秋到初冬的“技能成长季”，这是整个学年活动密度最高、也是大家进步最快的阶段。我们把每周活动固定成“1+1”的双轨模式：每周三晚是分乐器的专项教学班，按吉他、钢琴、民乐、打击乐分成四个独立小班，每个班由2名社团骨干担任讲师，从乐理识谱、基础指法开始循序渐进教学，每节课都设置小目标，比如吉他班两周学会C大调和弦，古筝班三周学会勾托抹指法，保证零基础的成员两个月内能独立弹出简单的单音曲目。</p>
+<p class="txt">每周六下午是自由合奏开放局，这是社团最受欢迎的活动：大家不用局限在自己的乐器班里，完全可以跨品类自由组队，用不同的乐器搭配改编自己喜欢的流行曲。吉他和竹笛可以合奏《晴天》，钢琴和手碟能搭出温柔的《小情歌》，哪怕你只会弹几个简单的和弦，也能找到适合自己的声部融入进去。我们还会在这个阶段穿插3次“作品打磨小工坊”，专门帮那些想拥有自己完整演奏作品的成员，从选曲、改编到细节处理全程辅导，不少成员都在这里留下了自己第一首完整录制的演奏视频。</p>
+<p class="txt">第三阶段是年末到初春的“舞台实践期”，当大家都有了一定的演奏基础，社团的活动重心就从教室练习转向了不同场景的展示。我们不会一上来就把新人推到大礼堂的大舞台上，而是设计了三级递进的展示机会：第一级是社团内部的“年末暖场音乐会”，就在熟悉的活动室里，拉上窗帘、点起小灯，大家抱着乐器轮流演奏，台下都是相处了几个月的伙伴，哪怕弹错了也只会收到善意的笑声和掌声，完全不会紧张；第二级是校园里的“快闪音乐角”，我们会在午饭和晚饭的人流高峰时段，带着乐器出现在食堂门口、图书馆前的小广场，从两三个人的小合奏慢慢扩展成多人的即兴演奏，路过的同学可以随时加入一起弹一起唱；第三级是学校大型晚会的正式演出，社团会公开招募节目，由全体成员一起投票选出合适的曲目，再花一个月时间集中排练，最后登上新生晚会、社团文化节的正式舞台，让所有成员都有机会体验聚光灯下演奏的感觉。</p>
+<p class="txt">第四阶段是春夏季的“拓展交流月”，当学年的常规学习和演出告一段落，我们的活动就跳出校园，走向更广阔的场景。每年四月我们会组织和周边高校乐器社团的联谊交流活动，大家带着乐器一起办联合沙龙，互相展示各自改编的作品，交流不同的练琴技巧，认识更多校外的同好。五月的“户外草坪音乐节”是社团每年的保留项目，大家把排练场地搬到公园的大草坪上，没有舞台边界，所有人都可以席地而坐，从午后的阳光一直弹到傍晚的晚霞。到了毕业季，我们还会组织“老成员告别场”，即将毕业的学长学姐可以上台演奏自己在社团学会的第一首曲子，和相处了好几年的伙伴分享自己的回忆，社团也会把他们这些年在社团演奏的照片、视频整理成纪念册，作为一份特别的礼物送给他们。</p>
+<p class="txt">除此之外，我们全年还设置了灵活的“活动自定义通道”：只要有三个以上的成员发起申请，社团就可以协助大家组织专属的小活动，比如深夜练琴局、特定曲目改编小组、小众乐器分享会，让每一个成员的想法都能落地。在青音，你永远不用怕活动不合自己的心意，因为这里的活动从来不是社团干部单方面制定的，而是所有成员一起创造出来的。</p>
+  </div>
+
+<table class="sched">
+  <tbody>
+    <tr>
+      <th colspan="4" class="sched-title">青音乐器社团 2026 年春季学期活动安排表</th>
+    </tr>
+    <tr class="sched-head">
+      <th style="width:26%">活动名称</th>
+      <th style="width:26%">活动时间</th>
+      <th style="width:30%">活动地点</th>
+      <th style="width:18%">负责人</th>
+    </tr>
+    <tr>
+      <td class="name">新成员见面会</td>
+      <td>3 月第 2 周 周五晚 18:30</td>
+      <td rowspan="2" class="room">学生活动中心<br>302 活动室</td>
+      <td class="person">陈嘉禾</td>
+    </tr>
+    <tr>
+      <td class="name">青音乐器社团基础教学公开课</td>
+      <td>3 月第 3 周 周六下午 15:00</td>
+      <td class="person">林书瑶</td>
+    </tr>
+    <tr>
+      <td class="name">吉他专项班 · 入门班</td>
+      <td>3 月下旬 — 5 月 每周三晚</td>
+      <td>学生活动中心<br>305 排练厅</td>
+      <td class="person">周子航</td>
+    </tr>
+    <tr>
+      <td class="name">自由合奏沙龙</td>
+      <td>4 月第 2 周 周六下午</td>
+      <td>学生活动中心<br>305 排练厅</td>
+      <td class="person">苏雨桐</td>
+    </tr>
+    <tr>
+      <td class="name">校园草地弹唱会</td>
+      <td>4 月第 4 周 周日</td>
+      <td>操场东侧草坪</td>
+      <td class="person">王浩</td>
+    </tr>
+    <tr>
+      <td class="name">室内轻音乐会</td>
+      <td>5 月第 2 周 周六晚 19:30</td>
+      <td>学生活动中心<br>302 活动室</td>
+      <td class="person">李慕</td>
+    </tr>
+    <tr>
+      <td class="name">户外草坪音乐节</td>
+      <td>5 月第 4 周 周六 14:00</td>
+      <td>学校中心草坪</td>
+      <td class="person">何一诺</td>
+    </tr>
+    <tr>
+      <td class="name">期末专场音乐会</td>
+      <td>6 月第 1 周 周六晚</td>
+      <td>大学生活动中心 大礼堂</td>
+      <td class="person">刘芳</td>
+    </tr>
+  </tbody>
+</table>
+<p class="note">注：第一行「青音乐器社团 2026 年春季学期活动安排表」跨 4 列（colspan="4"），第二行为居中表头；<br>「新成员见面会」与「基础教学公开课」两行共用同一间教室，活动地点单元格已用 rowspan="2" 跨行合并。</p>
+
+  <div class="to-top-wrap"><a class="to-top" href="#top">↑ 一键返回顶部</a></div>
+</section>
+
+<!-- 风采展示 -->
+<section class="sec" id="gallery">
+  <div class="sec-head"><span class="sec-no">03</span><h2>风采展示</h2></div>
+  <div class="sec-body">
+<p class="txt">青音乐器社团从来不是一个只存在于招新海报上的名字，它的风采藏在活动室常年亮到深夜的灯里，藏在不同乐器交织出的旋律里，藏在两百多个成员共同度过的、无数个和音乐有关的闪光瞬间里。这里没有高高在上的“专业大神”，也没有不敢抬手的“零基础小白”，每个人带着自己和乐器的故事相聚，把普通的课余日子，活成了满是旋律的鲜活风景。</p>
+<p class="txt">推开社团位于学生活动中心302的门，你第一眼看到的永远是这样的画面：靠窗的位置永远摆着那台用了五年的旧钢琴，琴键边缘已经被无数手指磨出了柔和的包浆，傍晚光线斜斜落下来的时候，总有人坐在那里弹一段温柔的旋律，可能是《菊次郎的夏天》，也可能是当下流行的影视剧插曲；墙角的吉他架上永远横七竖八靠着十几把不同型号的吉他，有的贴满了动漫贴纸，有的在琴头刻着主人的名字，有人坐在地上抱着琴练和弦，指尖按出的闷响混着旁边飘来的古筝声，意外地和谐；另一边的打击乐区永远是最热闹的地方，架子鼓的镲片偶尔被敲响，发出一声清亮的脆响，手碟的声音像水一样漫出来，几个围着卡林巴琴的人凑在一起，对着一张手写的谱子慢慢摸索。社团的活动室从来没有严格的“上课纪律”，你可以随时推门进来，找个角落坐下，哪怕只是听别人弹一下午的琴，也不会有人来打扰你。</p>
+<p class="txt">社团的风采，藏在每一场大大小小的演出留下的记忆里。去年新生晚会上，我们排出的那首跨界合奏《云宫迅音》至今还是很多人津津乐道的名场面：古筝弹出经典的开场旋律，电吉他紧接着接上充满力量的riff，架子鼓的鼓点一下下敲在观众的心上，最后电子琴模拟出的那段经典音效响起的时候，台下的欢呼声几乎要掀翻礼堂的屋顶。很少有人能想到，这个看起来一气呵成的节目，最初只是社团三个成员在活动室即兴玩出来的片段，后来整整二十个不同乐器的成员主动加入，花了一个半月的时间一点点磨合改编，才最终把它搬到了舞台上。 除了正式的大舞台，我们的风采还散落在校园的各个角落：去年冬天的初雪那天，我们抱着尤克里里和手风琴，跑到教学楼的天台上弹《雪之华》，路过的几个同学停下来跟着旋律轻轻哼，最后大家围成一个圈，雪落在琴弦上，旋律裹着热气飘在冷风里；毕业季的时候，我们在操场的草坪上组织了连续一周的“深夜弹唱会”，有人抱着吉他唱自己写的给母校的歌，有人用二胡拉出改编版的《起风了》，不少路过的毕业生坐下来，抱着啤酒听完整首歌，红着眼眶说这是大学最难忘的回忆。我们甚至还把演出开到了学校的食堂门口，在午饭的人流高峰用卡林巴琴合奏《小星星》，打饭的队伍慢慢停住，很多人举着餐盘站在原地听完，最后笑着给我们递过来一瓶冰可乐。</p>
+  </div>
+  <figure>
+    <a href="club_intro.html"><img src="club-photo.jpg" alt="青音乐器社团日常演奏照片"></a>
+    <figcaption>第 4 项 · 青音乐器社团日常演奏照片</figcaption>
+  </figure>
+
+  <!-- 第 4 项：图片下方独立的可点击入口，跳转 club_intro.html -->
+  <div class="more-btn-wrap">
+    <a class="more-btn" href="club_intro.html">点击查看社团活动介绍（club_intro.html）<span class="arrow">→</span></a>
+  </div>
+
+  <!-- 第 5 项：视频（embed 导入 mp4，点击后才播放，不自动播放、不循环） -->
+  <div class="video-box" id="video">
+    <h3>♪ 第 5 项 · 社团活动纪实视频（embed 标签导入 club-video.mp4）</h3>
+    <video id="clubVideo" class="v-player" src="club-video.mp4" poster="club-photo.jpg"
+           controls preload="none" playsinline autoplay="false" loop="false"></video>
+    <p class="dl">点击播放器中间的 ▶ 才开始播放：页面加载时不会自动播放，播完自动停止、不循环。</p>
+    <details class="embed-wrap">
+      <summary>展开 / 收起作业要求的 embed 标签写法</summary>
+      <embed id="clubEmbed" src="club-video.mp4" type="video/mp4" width="100%" height="420"
+             autostart="false" autoplay="false" loop="false" controls="true">
+    </details>
+    <p class="dl"><a href="club-video.mp4" target="_blank">在新窗口播放 / 下载 club-video.mp4</a></p>
+  </div>
+
+  <div class="sec-body">
+<p class="txt">最动人的风采，永远是一个个具体的人，和他们在这里发生的成长故事。社团里有个叫小宇的男生，大一时刚加入的时候特别内向，连在人面前拨一下琴弦都会紧张到手抖，他说自己高中的时候只能躲在被窝里用耳机听吉他曲，从来不敢奢望自己能弹出来。在社团里待了两年，他从最基础的爬格子练起，现在已经是社团里主音吉他的骨干，上个月还带着自己写的原创曲目，站上了全市大学生文艺展演的舞台，下台之后他抱着琴和社团的伙伴们拥抱，眼睛亮得像装了星星。 还有个学古筝的女生，之前为了考十级把手指磨出茧，一度对乐器产生了抵触，加入社团之后，第一次和吉他手合作改编流行曲，突然重新找到了弹琴的快乐，现在她改编的好几首国风流行曲，在学校的短视频账号上收获了几十万的播放量。还有不少之前完全零基础的同学，有人从连简谱都认不全开始，半年之后就能自己在晚会上独奏尤克里里，有人第一次摸到架子鼓的时候连鼓槌都拿不稳，现在已经能带着新手一起上体验课。在青音，“从0到1学会一首乐器”从来不是一句写在海报上的空话，而是无数成员真实走过的路。</p>
+<p class="txt">我们的风采从来不是刻意包装出来的光鲜外壳，它是练琴练到指尖发红时，旁边伙伴默默递过来的一瓶冰饮；是合奏时有人弹错了音，全场一起笑着把错音接下去的默契；是演出结束之后一群人抱着乐器在路边摊吃烧烤，聊到凌晨还在说下次要改编什么曲子的热闹；是毕业多年的学长学姐回学校，第一站就跑到302活动室，坐下来摸一摸当年自己常弹的那把琴的牵挂。这里没有严苛的考级要求，没有必须完成的任务指标，只有一群因为热爱聚在一起的人，把平凡的日子，过成了永远有旋律回响的模样。如果你也想成为这份风采里的一部分，青音的门永远为你敞开。</p>
+  </div>
+  <div class="to-top-wrap"><a class="to-top" href="#top">↑ 一键返回顶部</a></div>
+</section>
+
+<!-- 社员故事 -->
+<section class="sec" id="stories">
+  <div class="sec-head"><span class="sec-no">04</span><h2>社员故事</h2></div>
+  <div class="sec-body">
+<p class="txt">青音乐器社团成立七年来，最珍贵的资产从来不是活动室里的几十把乐器，也不是墙上贴满的演出获奖证书，而是两百多个社员在这里留下的、一段段和旋律有关的真实故事。这些故事没有华丽的包装，没有刻意的煽情，全是普通大学生在热爱里慢慢成长的痕迹，拼凑出了这个社团最鲜活、最动人的模样。</p>
+<p class="txt">社团里流传最广的故事，属于现在已经毕业两年的学长阿泽。七年前社团刚成立的时候，整个社团加上发起人一共才八个人，没有专属的活动室，只能在食堂门口的空地上摆几个折叠凳练琴，遇到下雨就挤去教学楼的走廊里。阿泽那时候是个连生活费都要省出一半买琴弦的大一新生，他高中的时候偷偷攒钱买了一把三百块的民谣吉他，没有老师教，全靠对着网上的视频一点点抠指法，手上的茧子换了一层又一层，却从来没敢在别人面前完整弹完一首歌。刚加入社团的时候，他每次合奏都躲在人群最后面，只敢弹最简单的分解和弦。后来社团的伙伴们拉着他一起排节目，从最简单的校园歌手大赛伴奏开始，慢慢带着他站到台前。大三那年，阿泽抱着自己那把旧吉他，在社团的毕业晚会上弹了一首自己写的原创歌，台下十几个社团初代成员举着手电筒跟着晃，唱到最后所有人都红了眼。现在阿泽在老家开了一家小小的吉他琴行，每年新生开学季，他都会寄来一捆自己琴行生产的琴弦，附一张纸条，上面写着“别让任何一个爱弹琴的人，因为买不起琴弦停下手里的旋律”。这份坚持从社团成立之初传到现在，至今社团的活动室里永远有一个装满免费琴弦的盒子，零基础的新手哪怕没有准备配件，也能随时拿起琴开始练习。</p>
+<p class="txt">如果说阿泽的故事是社团的起点，那社员小夏的故事，就是无数零基础新人最真实的成长缩影。两年前小夏刚入学的时候，完全是个连简谱都认不全的音乐小白，她报名加入社团的原因特别简单：高中压力最大的时候，全靠循环听一首《卡农》撑过来，她想自己亲手弹出这首曲子。刚开始练习钢琴的时候，她的手指总是不听使唤，左右手永远配合不到一起，最简单的小节要练几十遍才能不出错，好几次练到崩溃趴在琴键上掉眼泪。社团里学钢琴的学姐没有直接给她灌枯燥的技巧，而是每天陪着她把曲子拆成一小段一小段，用不同颜色的笔在谱子上标好指法，甚至把每一拍的节奏都画成小图案帮她记忆。整整三个月，小夏几乎每天下了晚自习就泡在活动室里，最后在当年的年末暖场音乐会上，她第一次完整地弹出了整首《卡农》。演出结束之后，她抱着学姐哭了好久，说自己以前从来不敢想，“我这种没有任何天赋的人，也能弹出自己最喜欢的曲子”。现在的小夏已经是社团钢琴班的助教，每一届新的零基础成员进来，她都会把当年学姐教她的方法再教一遍，她总说“青音最厉害的地方，从来不是培养出多少大神，而是让每个普通人的热爱都能落地”。</p>
+<p class="txt">还有很多没有站上过大舞台的社员，他们的故事同样是社团风采里不可或缺的部分。大四的阿凯学了四年架子鼓，从来没有在晚台上当过主鼓手，每次演出他都主动选择做替补，在后台帮大家整理鼓槌、调镲片，社团所有演出的后台保障全是他一个人扛下来的，他说自己最享受的不是台上的灯光，而是看着伙伴们在台上闪闪发光的样子；学二胡的女生林林，刚加入的时候身边很多人说二胡是“老人才学的乐器”，她在社团里和吉他手合作改编了十几首流行国风曲目，现在每次校园快闪演出，她的二胡前奏一出来，总能围过来一大群年轻的同学；甚至还有从来没学过任何乐器的社员小何，他不会任何指法，却主动承担了社团所有的视频剪辑和照片拍摄工作，三年来他拍了上万张照片，记录下每个社员练琴、演出、聚餐的瞬间，社团每年的年度纪念册，全是他一个人熬夜做出来的。</p>
+<p class="txt">这些大大小小的社员故事，凑成了青音最完整的样子。这里没有必须要达成的演奏等级，没有用来攀比的技巧难度，每个人都能按照自己的节奏，在这里找到属于自己的位置。有人在这里学会了一门乐器，有人在这里找到了相伴多年的好友，有人在这里完成了自己藏了很多年的小小心愿。七年来，一届又一届的社员从这里走出去，把在社团里收获的温暖和热爱带到更远的地方，而社团的活动室里，永远有一把空着的椅子，等着下一个带着热爱而来的新故事。</p>
+  </div>
+  <div class="to-top-wrap"><a class="to-top" href="#top">↑ 一键返回顶部</a></div>
+</section>
+
+<!-- 在线报名 -->
+<section class="sec" id="signup">
+  <div class="sec-head"><span class="sec-no">05</span><h2>在线报名</h2></div>
+  <div class="sec-body">
+<p class="txt">青音乐器社团是校内规模最大、活动体系最成熟的器乐类文艺社团，成立七年来始终坚持“无门槛接纳所有热爱音乐的人”的理念，累计陪伴超过1200名成员从零基础起步，在旋律里收获成长与友谊。2026学年招新现已正式开启，你不用提前准备任何乐器基础，不用拥有昂贵的专业设备，只要你对器乐演奏抱有哪怕一点点好奇，都可以通过下方的在线报名通道，零成本加入我们的集体。</p>
+<p class="txt">为了彻底打消所有新同学的顾虑，我们把在线报名的流程设计得尽可能简单友好，全程不需要填写复杂的个人信息，也没有任何隐藏门槛。你只需要扫描社团招新海报底部的二维码，进入在线报名小程序，填写基础的姓名、学院和联系方式，再从17类可选乐器里勾选1-2个你最感兴趣的品类，提交之后就能立刻收到系统自动发送的入群邀请，整个过程耗时不超过3分钟。我们的报名表单里绝对不会出现“是否有演奏基础”“最高达到几级水平”这类筛选性问题，哪怕你从小到大从来没有碰过任何一件乐器，也完全可以放心提交申请，社团的大门永远向所有人敞开。</p>
+<p class="txt">所有通过在线报名通道加入的新成员，都能立刻解锁三份专属迎新权益，不用等到线下招新结束就能提前体验社团的氛围。第一份权益是“新手乐器体验包”：入群之后你就能直接领取电子兑换券，在开学前两周的任意开放时段，前往社团活动室免费体验你勾选的两类乐器各两次，体验过程中所有配件比如琴弦、拨片、谱架全部免费提供，不需要你提前准备任何东西；第二份权益是“一对一萌新对接”，系统会根据你勾选的乐器类型，自动为你匹配一位对应乐器的高年级骨干作为专属对接人，你有任何关于乐器选购、入门练习的问题，都可以随时向对接人咨询，哪怕是“手指短能不能学吉他”这类基础问题，也会得到耐心的解答；第三份权益是提前解锁社团线上资源库的权限，里面存放着近五年社团整理的零基础入门教学视频、流行曲目改编谱子、演出现场高清回放，哪怕你还没来得及到线下参加活动，也能先在线上提前了解社团的日常。</p>
+<p class="txt">在线报名通道开放之后，我们还设置了完整的后续衔接流程，保证每一位新成员都能顺畅地融入社团，不会出现“报完名就没人管”的情况。提交报名申请的前三天，专属对接人会主动和你联系，确认你方便来活动室的时间，邀请你参加最近一期的“新生体验日”活动；报名后第一周，社团会组织所有新成员参加线上破冰茶话会，大家隔着屏幕做自我介绍，分享自己最喜欢的一首曲子，提前认识同批次加入的伙伴；报名后第二周，社团会按照大家在线报名时勾选的乐器意向，完成专项教学班的分班，正式开启每周的常规课程学习。哪怕你报完名之后临时发现自己的时间和课程安排有冲突，也可以随时在群里提出调整申请，社团会灵活为你调换到其他合适的班级，不会设置任何强制考勤要求。</p>
+<p class="txt">很多同学会好奇，通过在线报名加入社团之后，自己接下来的一整年能收获什么？在这里你能得到的绝对不只是几节乐器课：你可以跟着社团的教学体系，从零基础开始，半年内独立弹出自己最喜欢的流行曲目；你可以参加从室内小音乐会到校级大舞台的三级展示体系，一步步克服当众演奏的紧张感；你可以认识来自不同学院、不同专业的同好，在练琴、排练、演出的过程中，收获一群能一起弹琴、一起分享生活的挚友。往届通过在线报名加入的成员里，有人从连吉他和弦都按不响的新手，两年后站上了全市大学生文艺展演的舞台；有人因为报名时勾选了冷门的手碟，意外找到了全学校唯一和自己有相同爱好的伙伴，至今还一起组队演出；甚至有完全出于好奇报名的同学，最后成为了社团的活动骨干，策划出了好几场广受好评的校园音乐活动。</p>
+<p class="txt">2026学年的在线报名通道将持续开放至10月31日，在此之前你随时可以扫码提交申请，没有早鸟截止日期，也不会限制报名人数。我们始终相信，对音乐的热爱从来不该被基础、天赋、设备这些条件限制，青音存在的意义，就是给所有想接触器乐的人一个没有门槛的落脚点。如果你也想给自己的大学生活添一段和旋律有关的鲜活记忆，现在就可以点击在线报名通道提交申请，我们在302活动室，抱着琴等你到来。</p>
+  </div>
+
+<form class="signup-form" id="regForm" action="#signup" method="post" onsubmit="return submitForm(event)">
+<table class="reg">
+  <tr><th colspan="2" class="reg-title">青音乐器社团 2026 招新在线报名表</th></tr>
+  <tr>
+    <th class="lab">① 姓名</th>
+    <td><input type="text" name="name" placeholder="请输入你的姓名" required></td>
+  </tr>
+  <tr>
+    <th class="lab">② 性别</th>
+    <td>
+      <label><input type="radio" name="gender" value="男" checked>男</label>
+      <label><input type="radio" name="gender" value="女">女</label>
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">③ 出生日期</th>
+    <td class="date">
+      <input type="text" name="birth-year" placeholder="年" maxlength="4"> 年
+      <span>/</span><input type="text" name="birth-month" placeholder="月" maxlength="2"> 月
+      <span>/</span><input type="text" name="birth-day" placeholder="日" maxlength="2"> 日
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">④ 手机 / 邮箱</th>
+    <td>
+      <input type="text" name="phone" placeholder="手机号码" style="margin-right:14px;margin-bottom:8px">
+      <input type="text" name="email" placeholder="常用邮箱">
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">⑤ 是否有吉他基础</th>
+    <td>
+      <label><input type="radio" name="skill" value="有基础">有基础</label>
+      <label><input type="radio" name="skill" value="零基础" checked>零基础（完全没碰过也没关系）</label>
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">⑥ 兴趣方向</th>
+    <td>
+      <label><input type="checkbox" name="interest" value="吉他" checked>吉他</label>
+      <label><input type="checkbox" name="interest" value="钢琴">钢琴</label>
+      <label><input type="checkbox" name="interest" value="古筝">古筝</label>
+      <label><input type="checkbox" name="interest" value="架子鼓">架子鼓</label>
+      <label><input type="checkbox" name="interest" value="尤克里里">尤克里里</label>
+      <label><input type="checkbox" name="interest" value="竹笛">竹笛</label>
+      <label><input type="checkbox" name="interest" value="手碟">手碟</label>
+      <label><input type="checkbox" name="interest" value="卡林巴琴">卡林巴琴</label>
+      <label><input type="checkbox" name="interest" value="其他">其他</label>
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">⑦ 年级</th>
+    <td>
+      <select name="grade">
+        <option value="大一">大一</option>
+        <option value="大二">大二</option>
+        <option value="大三">大三</option>
+        <option value="大四">大四</option>
+        <option value="研究生">研究生</option>
+      </select>
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">⑧ 自我介绍</th>
+    <td><textarea name="intro" placeholder="请简单介绍自己、以及加入吉他社的理由……"></textarea></td>
+  </tr>
+  <tr>
+    <th class="lab">⑨ 是否服从活动安排</th>
+    <td>
+      <label><input type="radio" name="obey" value="服从" checked>服从</label>
+      <label><input type="radio" name="obey" value="基本服从">基本服从</label>
+      <label><input type="radio" name="obey" value="不服从">不服从</label>
+    </td>
+  </tr>
+  <tr>
+    <th class="lab">⑩ 提交操作</th>
+    <td class="btn-row">
+      <input type="submit" value="提交报名">
+      <input type="reset" value="重置重填">
+    </td>
+  </tr>
+</table>
+<p class="msg" id="regMsg">🎸 报名信息已提交成功！专属对接人会在 3 天内通过你留下的手机 / 邮箱联系你，我们在 302 活动室等你。</p>
+</form>
+<script>
+function submitForm(e){
+  e.preventDefault();
+  var f = document.getElementById('regForm');
+  var name = f.name.value.trim();
+  if(!name){ alert('请先填写姓名～'); f.name.focus(); return false; }
+  document.getElementById('regMsg').classList.add('show');
+  document.getElementById('regMsg').scrollIntoView({behavior:'smooth', block:'center'});
+  return false;
+}
+</script>
+
+  <div class="to-top-wrap"><a class="to-top" href="#top">↑ 一键返回顶部</a></div>
+</section>
+
+<footer>
+  <p class="f-title">青音乐器社团</p>
+  <p>活动地点：学生活动中心 302 活动室　｜　报名咨询：qingyin_club@example.com</p>
+  <p>© 2026 青音乐器社团 · 以乐为桥，以音聚友</p>
+  <p><a href="#top">返回顶部</a></p>
+</footer>
+
+<a class="fab" href="#top" title="返回顶部">↑</a>
+
+<script>
+/* 左上角：点击播放 / 暂停背景音乐 */
+(function(){
+  var btn = document.getElementById('bgmBtn');
+  var audio = document.getElementById('bgm');
+  var txt = btn.querySelector('.bgm-text');
+  btn.addEventListener('click', function(){
+    if (audio.paused) {
+      audio.play().then(function(){
+        btn.classList.add('playing');
+        btn.setAttribute('aria-pressed','true');
+        txt.textContent = '背景音乐播放中 · 点击暂停';
+      }).catch(function(){
+        txt.textContent = '浏览器拦截了自动播放，请再点一次';
+      });
+    } else {
+      audio.pause();
+      btn.classList.remove('playing');
+      btn.setAttribute('aria-pressed','false');
+      txt.textContent = '点击播放背景音乐';
+    }
+  });
+  audio.addEventListener('ended', function(){
+    btn.classList.remove('playing');
+    txt.textContent = '点击播放背景音乐';
+  });
+})();
+
+/* 第 5 项视频：强制不自动播放、不循环，点 ▶ 才播 */
+(function(){
+  var vd = document.getElementById('clubVideo');
+  if (vd) {
+    vd.autoplay = false;
+    vd.loop = false;
+    vd.removeAttribute('autoplay');
+    vd.removeAttribute('loop');
+    vd.pause();
+  }
+  var em = document.getElementById('clubEmbed');
+  if (em) { em.setAttribute('autostart', 'false'); }
+})();
+</script>
+</body>
+</html>
